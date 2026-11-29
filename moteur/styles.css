@@ -97,6 +97,7 @@ p,li{line-height:1.75}
 .mode-switch button.active{border-radius:999px;background:var(--encre);color:var(--papier)}
 .atlas-layout{border:1px solid var(--contour);border-radius:20px;overflow:hidden;box-shadow:0 8px 0 #16150F0c}
 .graph-shell{background:var(--encre);color:var(--papier)}
+.graph-shell canvas{flex-grow:1}
 .graph-topline{border-bottom:1px solid #4A4840}
 .search-label{border:1px solid #8C8980;border-radius:999px;background:#303027}
 .search-label input{color:var(--papier)}

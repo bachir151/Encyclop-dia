@@ -119,7 +119,7 @@ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min
 $('reset-camera').addEventListener('click',()=>{yaw=.24;pitch=-.14;zoom=1;draw()});
 $('mode-free').addEventListener('click',()=>setMode('free'));$('mode-guided').addEventListener('click',()=>setMode('guided'));
 $('search').addEventListener('input',e=>{highlight=e.target.value.trim().toLowerCase();const count=updateConceptList();$('graph-status').textContent=`${count} concept(s) trouvé(s).`;draw()});
-window.addEventListener('resize',draw);
+new ResizeObserver(draw).observe(canvas);
 function populateRelationDirectory(){
  const list=$('all-relations');
  if(!list)return;

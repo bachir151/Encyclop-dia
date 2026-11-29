@@ -504,5 +504,20 @@
       -1.3
     ],
     "couleur": "#EBB552"
+  },
+  {
+    "id": "revue-code-agents",
+    "titre": "Revue du code à l’ère des agents IA",
+    "categorie": "Informatique / Intelligence artificielle",
+    "url": "informatique/intelligence-artificielle/revue-code-agents/",
+    "resume": "Comprendre la vérification en profondeur du code généré, l’approbation selon le risque, les boucles de correction et le retour arrière.",
+    "statut": "publie",
+    "prerequis": [],
+    "position": [
+      5.5,
+      0.2,
+      2.4
+    ],
+    "couleur": "#F6D77A"
   }
 ]

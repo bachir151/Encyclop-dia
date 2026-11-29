@@ -286,5 +286,23 @@
     "cible": "arp",
     "type": "application",
     "explication": "Les TP mettent en pratique la résolution IPv4–MAC, les fausses annonces ARP et leurs protections sur un réseau local isolé."
+  },
+  {
+    "source": "revue-code-agents",
+    "cible": "retroaction",
+    "type": "application",
+    "explication": "Les résultats des contrôles et les incidents alimentent une boucle d’amélioration du système de revue."
+  },
+  {
+    "source": "revue-code-agents",
+    "cible": "competence",
+    "type": "application",
+    "explication": "La compétence d’un agent de développement s’évalue aussi par sa capacité à vérifier et corriger ses résultats."
+  },
+  {
+    "source": "revue-code-agents",
+    "cible": "espace-etats",
+    "type": "analogie",
+    "explication": "Les versions successives d’une modification forment une trajectoire ; une boucle de corrections peut ne pas atteindre un état acceptable."
   }
 ]

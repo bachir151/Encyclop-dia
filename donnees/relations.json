@@ -304,5 +304,35 @@
     "cible": "espace-etats",
     "type": "analogie",
     "explication": "Les versions successives d’une modification forment une trajectoire ; une boucle de corrections peut ne pas atteindre un état acceptable."
+  },
+  {
+    "source": "conceptualisation-fractale",
+    "cible": "abstraction",
+    "type": "utilise",
+    "explication": "La réification et l'abstraction réfléchissante sont deux mécanismes étudiés de construction des concepts."
+  },
+  {
+    "source": "conceptualisation-fractale",
+    "cible": "theorie-categories",
+    "type": "exemple",
+    "explication": "Les catégories supérieures fournissent des exemples formels de morphismes entre morphismes."
+  },
+  {
+    "source": "conceptualisation-fractale",
+    "cible": "emergence",
+    "type": "analogie",
+    "explication": "Les niveaux conceptuels peuvent offrir de nouvelles constructions ; cela se distingue de l'émergence physique de propriétés collectives."
+  },
+  {
+    "source": "conceptualisation-fractale",
+    "cible": "espace-etats",
+    "type": "analogie",
+    "explication": "La formalisation proposée compare les niveaux conceptuels à des espaces reliés par une transformation, sans les identifier aux espaces d'états physiques."
+  },
+  {
+    "source": "conceptualisation-fractale",
+    "cible": "graphes",
+    "type": "application",
+    "explication": "Les graphes de concepts permettent de tester quantitativement certaines hypothèses d'autosimilarité de réseau."
   }
 ]

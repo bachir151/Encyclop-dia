@@ -519,5 +519,50 @@
       2.4
     ],
     "couleur": "#F6D77A"
+  },
+  {
+    "id": "conceptualisation-fractale",
+    "titre": "La structure fractale de la conceptualisation",
+    "categorie": "Sciences / Cognition",
+    "url": "sciences/cognition/conceptualisation-fractale/",
+    "resume": "Abstraction récursive, réification, analogie et changement d'échelle : une hypothèse interdisciplinaire à mettre à l'épreuve.",
+    "statut": "publie",
+    "prerequis": [],
+    "position": [
+      6.5,
+      4.2,
+      0.9
+    ],
+    "couleur": "#F6D77A"
+  },
+  {
+    "id": "abstraction",
+    "titre": "Abstraction et réification",
+    "categorie": "Sciences / Cognition",
+    "url": null,
+    "resume": "Extraire des régularités et considérer une opération comme un nouvel objet d'étude.",
+    "statut": "a_rediger",
+    "prerequis": [],
+    "position": [
+      5.2,
+      5.1,
+      1.3
+    ],
+    "couleur": "#9CC3E6"
+  },
+  {
+    "id": "theorie-categories",
+    "titre": "Théorie des catégories",
+    "categorie": "Mathématiques",
+    "url": null,
+    "resume": "Étudier les objets, morphismes, compositions et structures d'ordre supérieur.",
+    "statut": "a_rediger",
+    "prerequis": [],
+    "position": [
+      3.8,
+      4.1,
+      1.5
+    ],
+    "couleur": "#B5D6D2"
   }
 ]

@@ -2,6 +2,12 @@ const $ = (id) => document.getElementById(id);
 const canvas = $('graph'), ctx = canvas.getContext('2d');
 let concepts = [], relations = [], selected = '', activeRelation = null, mode = 'free';
 let yaw = .24, pitch = -.14, zoom = 1, dragging = false, moved = false, previous = null, rendered = [], highlight = '';
+const rotationButton = $('toggle-rotation');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const rotationSpeed = 2 * Math.PI / 60;
+const resumeDelay = 1600;
+let rotationPaused = reducedMotion.matches, graphVisible = false;
+let frame = null, previousFrame = null, resumeAt = 0;
 const byId = id => concepts.find(c => c.id === id);
 const sanitizeColor = color => /^#[0-9a-f]{6}$/i.test(color) ? color : '#F6D77A';
 function anglePosition(point) {
@@ -24,6 +30,39 @@ function draw() {
  const grad=ctx.createRadialGradient(p.x-p.r*.4,p.y-p.r*.5,p.r*.1,p.x,p.y,p.r*1.2);grad.addColorStop(0,'#F4F2EC');grad.addColorStop(.25,sanitizeColor(p.concept.couleur));grad.addColorStop(1,'#4A4840');ctx.fillStyle=grad;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,2*Math.PI);ctx.fill();ctx.lineWidth=chosen?3:1;ctx.strokeStyle=chosen?'#F6D77A':'rgba(244,242,236,.5)';ctx.stroke();
  ctx.font=(chosen?'700 ':'500 ')+'12px Nunito, sans-serif';ctx.fillStyle='#F4F2EC';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(p.concept.titre,p.x,p.y+p.r+17);ctx.restore();}
 }
+function rotate(time) {
+  if (!dragging && time >= resumeAt && previousFrame !== null) {
+    const elapsed = Math.min(time - previousFrame, 50) / 1000;
+    yaw = (yaw + rotationSpeed * elapsed) % (2 * Math.PI);
+    draw();
+  }
+  previousFrame = time;
+  frame = requestAnimationFrame(rotate);
+}
+function updateRotation() {
+  if (!rotationPaused && graphVisible && !document.hidden && concepts.length) {
+    if (frame === null) frame = requestAnimationFrame(rotate);
+    return;
+  }
+  if (frame !== null) cancelAnimationFrame(frame);
+  frame = previousFrame = null;
+}
+function setRotationPaused(paused) {
+  rotationPaused = paused;
+  rotationButton.textContent = paused ? 'Relancer la rotation' : 'Mettre en pause';
+  updateRotation();
+}
+function deferRotation() {
+  resumeAt = performance.now() + resumeDelay;
+}
+rotationButton.addEventListener('click', () => setRotationPaused(!rotationPaused));
+reducedMotion.addEventListener('change', event => setRotationPaused(event.matches));
+document.addEventListener('visibilitychange', updateRotation);
+new IntersectionObserver(([entry]) => {
+  graphVisible = entry.isIntersecting;
+  updateRotation();
+}).observe(canvas);
+setRotationPaused(rotationPaused);
 function related(id){return relations.filter(r=>r.source===id||r.cible===id).map(r=>({id:r.source===id?r.cible:r.source,relation:r}));}
 function prerequisiteOrder(id,seen=new Set(),out=[]) {if(seen.has(id))return out;seen.add(id);for(const pre of byId(id)?.prerequis||[])prerequisiteOrder(pre,seen,out);out.push(id);return out;}
 function el(tag,className,text){const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n}
@@ -113,10 +152,10 @@ function pick(x,y){
 }
 canvas.addEventListener('pointerdown',e=>{dragging=true;moved=false;previous={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!dragging||!previous)return;const dx=e.clientX-previous.x,dy=e.clientY-previous.y;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;yaw+=dx*.009;pitch=Math.max(-1.25,Math.min(1.25,pitch+dy*.009));previous={x:e.clientX,y:e.clientY};draw()});
-canvas.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;if(!moved){const r=canvas.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}});
-canvas.addEventListener('pointercancel',()=>{dragging=false});
-canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.5,Math.min(2.2,zoom*(e.deltaY>0?.91:1.09)));draw()},{passive:false});
-$('reset-camera').addEventListener('click',()=>{yaw=.24;pitch=-.14;zoom=1;draw()});
+canvas.addEventListener('pointerup',e=>{if(!dragging)return;dragging=false;deferRotation();if(!moved){const r=canvas.getBoundingClientRect();pick(e.clientX-r.left,e.clientY-r.top)}});
+canvas.addEventListener('lostpointercapture',()=>{if(dragging){dragging=false;deferRotation()}});
+canvas.addEventListener('wheel',e=>{e.preventDefault();deferRotation();zoom=Math.max(.5,Math.min(2.2,zoom*(e.deltaY>0?.91:1.09)));draw()},{passive:false});
+$('reset-camera').addEventListener('click',()=>{deferRotation();yaw=.24;pitch=-.14;zoom=1;draw()});
 $('mode-free').addEventListener('click',()=>setMode('free'));$('mode-guided').addEventListener('click',()=>setMode('guided'));
 $('search').addEventListener('input',e=>{highlight=e.target.value.trim().toLowerCase();const count=updateConceptList();$('graph-status').textContent=`${count} concept(s) trouvé(s).`;draw()});
 new ResizeObserver(draw).observe(canvas);
@@ -135,5 +174,37 @@ function populateRelationDirectory(){
  }
 }
 function populateLibrary(){const area=$('library-grid');area.replaceChildren();for(const c of concepts){const card=el('article','library-card');card.append(el('span','pill',c.categorie),el('h3','',c.titre),el('p','',c.resume));const link=el(c.url?'a':'span',c.url?'':'soon',c.url?'Lire l’article →':'À découvrir bientôt');if(c.url)link.href=c.url;card.append(link);area.append(card)}}
-async function start(){try{const [a,b]=await Promise.all([fetch('donnees/concepts.json'),fetch('donnees/relations.json')]);if(!a.ok||!b.ok)throw new Error('Fichiers de données indisponibles');concepts=await a.json();relations=await b.json();if(!Array.isArray(concepts)||!Array.isArray(relations))throw Error('Données invalides');$('count-concepts').textContent=concepts.length;$('count-links').textContent=relations.length;selected=concepts[0]?.id||'';populateLibrary();populateRelationDirectory();populateConceptList();setMode('free');}catch(error){$('concept-card').textContent='Le catalogue ne peut pas être chargé. Ouvrez le projet avec un serveur HTTP statique (python3 -m http.server 8000).';$('graph-status').textContent=error.message;console.error(error)}}
+function setupRandomArticle() {
+  const articles = concepts.filter(concept => concept.statut === 'publie' && concept.url);
+  if (!articles.length) return;
+  const button = $('random-article');
+  button.addEventListener('click', () => {
+    const article = articles[Math.floor(Math.random() * articles.length)];
+    window.location.assign(article.url);
+  });
+  button.disabled = false;
+}
+async function start() {
+  try {
+    const [a, b] = await Promise.all([fetch('donnees/concepts.json'), fetch('donnees/relations.json')]);
+    if (!a.ok || !b.ok) throw new Error('Fichiers de données indisponibles');
+    concepts = await a.json();
+    relations = await b.json();
+    if (!Array.isArray(concepts) || !Array.isArray(relations)) throw Error('Données invalides');
+    $('count-concepts').textContent = concepts.length;
+    $('count-links').textContent = relations.length;
+    selected = concepts[0]?.id || '';
+    populateLibrary();
+    populateRelationDirectory();
+    populateConceptList();
+    setMode('free');
+    setupRandomArticle();
+    rotationButton.disabled = !concepts.length;
+    updateRotation();
+  } catch (error) {
+    $('concept-card').textContent = 'Le catalogue ne peut pas être chargé. Ouvrez le projet avec un serveur HTTP statique (python3 -m http.server 8000).';
+    $('graph-status').textContent = error.message;
+    console.error(error);
+  }
+}
 start();

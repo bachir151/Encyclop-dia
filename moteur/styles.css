@@ -104,7 +104,10 @@ p,li{line-height:1.75}
 .search-label input::placeholder,.live-dot{color:#F4F2EC}
 .live-dot:before{color:var(--lanterne)}
 .graph-footer{border-top:1px solid #4A4840;color:var(--papier-2)}
+.graph-footer{flex-wrap:wrap}
+.graph-actions{display:flex;flex-wrap:wrap;gap:6px 12px}
 .text-button{color:var(--lanterne);font-weight:800}
+.hero-actions button:disabled,.graph-actions button:disabled{opacity:.55;cursor:default}
 .inspector{background:#fff}
 .inspector-kicker,.related-heading{color:var(--encre-3)}
 .asterisk{color:var(--or)}

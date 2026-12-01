@@ -629,5 +629,20 @@
       4.8
     ],
     "couleur": "#DABFA3"
+  },
+  {
+    "id": "cle-limites-calcul",
+    "titre": "La clé qui n’ouvre pas toutes les portes : Turing, l’IA et les limites du calcul",
+    "categorie": "Informatique / Calculabilité",
+    "url": "informatique/calculabilite/cle-limites-calcul/",
+    "resume": "Article de fond : de Leibniz et Hilbert à Turing, aux preuves assistées par IA et à la philosophie de l’esprit.",
+    "statut": "publie",
+    "prerequis": [],
+    "position": [
+      7.1,
+      0.7,
+      2.7
+    ],
+    "couleur": "#F6D77A"
   }
 ]

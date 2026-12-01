@@ -334,5 +334,35 @@
     "cible": "graphes",
     "type": "application",
     "explication": "Les graphes de concepts permettent de tester quantitativement certaines hypothèses d'autosimilarité de réseau."
+  },
+  {
+    "source": "probleme-arret",
+    "cible": "calculabilite",
+    "type": "exemple",
+    "explication": "Le problème de l’arrêt est un problème de décision dont la fonction caractéristique n’est pas calculable."
+  },
+  {
+    "source": "probleme-arret",
+    "cible": "autoreference",
+    "type": "utilise",
+    "explication": "La contradiction provient de l’application du Contrariant à sa propre description et de l’inversion de la prédiction."
+  },
+  {
+    "source": "probleme-arret",
+    "cible": "complexite-calcul",
+    "type": "contraste",
+    "explication": "L’indécidabilité exclut tout algorithme total correct ; la complexité mesure les ressources d’un algorithme existant."
+  },
+  {
+    "source": "revue-code-agents",
+    "cible": "probleme-arret",
+    "type": "contraste",
+    "explication": "Les tests et analyses de code peuvent établir des garanties ciblées, mais aucun analyseur calculable ne décide la terminaison de tous les programmes."
+  },
+  {
+    "source": "autoreference",
+    "cible": "abstraction",
+    "type": "analogie",
+    "explication": "Coder un programme comme donnée permet de traiter une procédure comme un objet ; cette réification n’implique pas à elle seule une contradiction."
   }
 ]

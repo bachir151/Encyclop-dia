@@ -364,5 +364,35 @@
     "cible": "abstraction",
     "type": "analogie",
     "explication": "Coder un programme comme donnée permet de traiter une procédure comme un objet ; cette réification n’implique pas à elle seule une contradiction."
+  },
+  {
+    "source": "cle-limites-calcul",
+    "cible": "probleme-arret",
+    "type": "utilise",
+    "explication": "La preuve du Devin et du Contrariant établit la limite universelle de décision."
+  },
+  {
+    "source": "cle-limites-calcul",
+    "cible": "calculabilite",
+    "type": "utilise",
+    "explication": "La thèse de Church-Turing situe les procédures effectives dans le modèle de calcul."
+  },
+  {
+    "source": "cle-limites-calcul",
+    "cible": "complexite-calcul",
+    "type": "contraste",
+    "explication": "La difficulté du pire cas est distincte de l’impossibilité de décider une classe."
+  },
+  {
+    "source": "cle-limites-calcul",
+    "cible": "conscience",
+    "type": "contraste",
+    "explication": "La calculabilité de processus mentaux ne décide pas la présence d’un vécu subjectif."
+  },
+  {
+    "source": "cle-limites-calcul",
+    "cible": "revue-code-agents",
+    "type": "analogie",
+    "explication": "La recherche de candidats et leur contrôle formel sont des tâches distinctes, comme la génération et la revue du code."
   }
 ]

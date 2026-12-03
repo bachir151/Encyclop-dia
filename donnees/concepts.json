@@ -644,5 +644,20 @@
       2.7
     ],
     "couleur": "#F6D77A"
+  },
+  {
+    "id": "ruliad",
+    "titre": "Le Ruliad — Et si tout calculait ?",
+    "categorie": "Informatique / Calculabilité",
+    "url": "informatique/calculabilite/ruliad/",
+    "resume": "Des règles simples aux systèmes multiway, au Ruliad et à la théorie de l’observateur : 20 expériences interactives, mathématiques, philosophie et limites physiques.",
+    "statut": "publie",
+    "prerequis": [],
+    "position": [
+      6.1,
+      2.2,
+      4.3
+    ],
+    "couleur": "#F6D77A"
   }
 ]

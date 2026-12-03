@@ -394,5 +394,65 @@
     "cible": "revue-code-agents",
     "type": "analogie",
     "explication": "La recherche de candidats et leur contrôle formel sont des tâches distinctes, comme la génération et la revue du code."
+  },
+  {
+    "source": "ruliad",
+    "cible": "calculabilite",
+    "type": "utilise",
+    "explication": "Le Ruliad mobilise la notion de calcul effectif et l’universalité des machines de Turing."
+  },
+  {
+    "source": "ruliad",
+    "cible": "probleme-arret",
+    "type": "contraste",
+    "explication": "La totalité des computations ne rend pas décidable la terminaison des programmes."
+  },
+  {
+    "source": "ruliad",
+    "cible": "graphes",
+    "type": "utilise",
+    "explication": "Les systèmes multiway représentent les états et les transitions par des graphes orientés."
+  },
+  {
+    "source": "ruliad",
+    "cible": "espace-etats",
+    "type": "utilise",
+    "explication": "La construction commence par un espace d’états et ses transformations admissibles."
+  },
+  {
+    "source": "ruliad",
+    "cible": "theorie-categories",
+    "type": "utilise",
+    "explication": "La catégorie libre et les morphismes supérieurs clarifient le statut des histoires computationnelles."
+  },
+  {
+    "source": "ruliad",
+    "cible": "emergence",
+    "type": "application",
+    "explication": "La croissance des voisinages illustre l’émergence d’une notion de dimension à partir de relations."
+  },
+  {
+    "source": "ruliad",
+    "cible": "conceptualisation-fractale",
+    "type": "analogie",
+    "explication": "Le passage des états aux règles puis aux transformations de chemins illustre la réification récursive, sans établir de loi fractale."
+  },
+  {
+    "source": "ruliad",
+    "cible": "complexite-calcul",
+    "type": "contraste",
+    "explication": "La difficulté de prédiction et l’irréductibilité ne sont pas synonymes d’indécidabilité."
+  },
+  {
+    "source": "ruliad",
+    "cible": "abstraction",
+    "type": "analogie",
+    "explication": "Une règle devient un objet d’étude au niveau d’abstraction suivant."
+  },
+  {
+    "source": "ruliad",
+    "cible": "cle-limites-calcul",
+    "type": "utilise",
+    "explication": "La distinction entre universalité et décision générale situe les limites du programme."
   }
 ]
